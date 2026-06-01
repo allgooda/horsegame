@@ -1,0 +1,8 @@
+# Individual tile sprites (not used directly by the game)
+media/tile_*.png
+
+# Third-party asset pack (check license before committing to a public repo)
+media/Pixel Art Top Down - Basic v1.2.3/
+
+# Leftover temp files
+_pw_test.mjs
