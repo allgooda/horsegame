@@ -75,7 +75,6 @@ function update() {
       else if (keys['d'])              { newRow--; }
 
       if (newCol !== player.col || newRow !== player.row) {
-        console.log(`at (${player.col}, ${player.col}) → trying (${newCol}, ${newRow})`);
         const inBounds   = newRow >= 0 && newRow < map.length &&
                            newCol >= 0 && newCol < map[newRow].length;
         const notWall    = (map[newRow]?.[newCol] !== 3 || newRow === 18 || newCol === 27) && newRow !== 1 && newCol !== 1;

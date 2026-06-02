@@ -95,45 +95,30 @@ export class Player extends Character {
       // Clamp row index in case the loaded sheet has fewer rows than expected
       if (rowIndex >= (PLAYER_SPRITE.sheetRows || 1)) rowIndex = 0;
 
-      const sourceX      = this.currentFrame * PLAYER_SPRITE.frameWidth;  // animation column
-      const sourceY      = rowIndex * PLAYER_SPRITE.frameHeight;           // direction row
+      const sourceX      = this.currentFrame * PLAYER_SPRITE.frameWidth;
+      const sourceY      = rowIndex * PLAYER_SPRITE.frameHeight;
       const sourceWidth  = PLAYER_SPRITE.frameWidth;
       const sourceHeight = PLAYER_SPRITE.frameHeight;
 
-      // Align feet to the tile's isometric center point
-      const destX      = Math.round(this.x - PLAYER_SPRITE.frameWidth / 2);
-      const destY      = Math.round(this.y + TILE_H / 2 - PLAYER_SPRITE.frameHeight);
-      const destWidth  = PLAYER_SPRITE.frameWidth;
-      const destHeight = PLAYER_SPRITE.frameHeight;
+      const drawW  = PLAYER_SPRITE.frameWidth  * PLAYER_SPRITE.drawScale;
+      const drawH  = PLAYER_SPRITE.frameHeight * PLAYER_SPRITE.drawScale;
+      const destX  = Math.round(this.x - drawW / 2);
+      const destY  = Math.round(this.y + TILE_H / 2 - drawH);
 
       if (!flip) {
         ctx.drawImage(
           this.spriteImage,
-          sourceX,      // left edge of this animation frame on the sheet
-          sourceY,      // top edge of the direction row on the sheet
-          sourceWidth,  // one frame wide
-          sourceHeight, // one frame tall
-          destX,        // canvas X (centered on player position)
-          destY,        // canvas Y (feet aligned to tile center)
-          destWidth,
-          destHeight,
+          sourceX, sourceY, sourceWidth, sourceHeight,
+          destX, destY, drawW, drawH,
         );
       } else {
-        // Mirror horizontally: translate to the right edge of the destination,
-        // then scale(-1, 1) flips the X axis so drawing at x=0 lands at destX.
         ctx.save();
-        ctx.translate(destX + PLAYER_SPRITE.frameWidth, destY);
+        ctx.translate(destX + drawW, destY);
         ctx.scale(-1, 1);
         ctx.drawImage(
           this.spriteImage,
-          sourceX,
-          sourceY,
-          sourceWidth,
-          sourceHeight,
-          0, // origin — the translate already positioned us correctly
-          0,
-          destWidth,
-          destHeight,
+          sourceX, sourceY, sourceWidth, sourceHeight,
+          0, 0, drawW, drawH,
         );
         ctx.restore();
       }

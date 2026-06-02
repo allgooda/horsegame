@@ -26,6 +26,7 @@ export const HORSE_ROW = 3;
 export const PLAYER_SPRITE = {
   frameWidth: 64,
   frameHeight: 64,
+  drawScale: 1.5,
   framesPerDirection: 3,
   sheetRows: 1,
   directions: {
