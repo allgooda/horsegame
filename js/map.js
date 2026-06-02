@@ -50,7 +50,7 @@ export function toScreen(col, row) {
 //   column 2 = wall (map value 3)
 //
 // Map values 1/2/3 subtract 1 to become column indices 0/1/2 directly.
-// Each source tile is drawn at 64×64 on screen (2× scale) to match TILE_W geometry.
+// Each source tile is drawn at 128×128 on screen (4× scale) to match TILE_W geometry.
 export function drawTile(ctx, col, row) {
   const tile = map[row][col];
   if (tile === 0) return;
@@ -64,11 +64,11 @@ export function drawTile(ctx, col, row) {
   const sourceWidth  = 32;             // cut one 32px-wide tile from the sheet
   const sourceHeight = 32;             // cut one 32px-tall tile from the sheet
 
-  // Draw at 64×64 to match TILE_W and maintain map geometry
+  // Draw at 128×128 to match TILE_W and maintain map geometry
   const destX      = Math.round(x - TILE_W / 2); // center on the iso coordinate
   const destY      = Math.round(y);
-  const destWidth  = 64;
-  const destHeight = 64;
+  const destWidth  = 128;
+  const destHeight = 128;
 
   ctx.drawImage(
     tileset,
@@ -78,7 +78,7 @@ export function drawTile(ctx, col, row) {
     sourceHeight, // cut 32px tall
     destX,        // canvas X (centered on iso coordinate)
     destY,        // canvas Y
-    destWidth,    // scale up to 64px wide on screen
-    destHeight,   // scale up to 64px tall on screen
+    destWidth,    // scale up to 128px wide on screen
+    destHeight,   // scale up to 128px tall on screen
   );
 }

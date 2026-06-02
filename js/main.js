@@ -33,6 +33,7 @@ const dirLookup = {
   '1,0':   'down',
   '1,1':   'downleft',
   '0,1':   'left',
+  '0,-1':  'downright',
   '-1,1':  'upleft',
   '-1,0':  'up',
   '-1,-1': 'upright',
@@ -74,9 +75,10 @@ function update() {
       else if (keys['d'])              { newRow--; }
 
       if (newCol !== player.col || newRow !== player.row) {
+        console.log(`at (${player.col}, ${player.col}) → trying (${newCol}, ${newRow})`);
         const inBounds   = newRow >= 0 && newRow < map.length &&
                            newCol >= 0 && newCol < map[newRow].length;
-        const notWall    = map[newRow]?.[newCol] !== 3;
+        const notWall    = (map[newRow]?.[newCol] !== 3 || newRow === 18 || newCol === 27) && newRow !== 1 && newCol !== 1;
         const notNpcTile = !npcs.some(npc => npc.col === newCol && npc.row === newRow);
 
         if (inBounds && notWall && notNpcTile) {

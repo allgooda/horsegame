@@ -44,7 +44,7 @@ export function drawScene(ctx, player, villager, horse) {
       if (map[row][col] === 3) {
         const screenPos = toScreen(col, row);
         renderQueue.push({
-          depthY: screenPos.y + TILE_H, // bottom edge of the wall tile
+          depthY: screenPos.y + TILE_H + 1, // +1 ensures walls always sort after an equal-depth player
           render: () => drawTile(ctx, col, row),
         });
       }
@@ -69,5 +69,31 @@ export function drawScene(ctx, player, villager, horse) {
   renderQueue.sort((a, b) => a.depthY - b.depthY);
   renderQueue.forEach(item => item.render());
 
+  // Draw sprite positions
+  drawSpritePositions(ctx, player, villager, horse);
+
   ctx.restore();
+}
+
+// Helper function to draw sprite positions on screen
+function drawSpritePositions(ctx, player, villager, horse) {
+  const characters = [
+    { char: player, color: '#ff00ff' },
+    { char: villager, color: '#00ffff' },
+    { char: horse, color: '#00ffff' }
+  ];
+
+  characters.forEach(({ char, color }) => {
+    const x = Math.round(char.x);
+    const y = Math.round(char.y - 20);
+
+    ctx.fillStyle = color;
+    ctx.font = 'bold 12px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.strokeStyle = '#000';
+    ctx.lineWidth = 3;
+    ctx.strokeText(`${char.col},${char.row}`, x, y);
+    ctx.fillText(`${char.col},${char.row}`, x, y);
+  });
 }
