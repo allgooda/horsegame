@@ -69,5 +69,31 @@ export function drawScene(ctx, player, villager, horse) {
   renderQueue.sort((a, b) => a.depthY - b.depthY);
   renderQueue.forEach(item => item.render());
 
+  // Draw sprite positions
+  drawSpritePositions(ctx, player, villager, horse);
+
   ctx.restore();
+}
+
+// Helper function to draw sprite positions on screen
+function drawSpritePositions(ctx, player, villager, horse) {
+  const characters = [
+    { char: player, color: '#ff00ff' },
+    { char: villager, color: '#00ffff' },
+    { char: horse, color: '#00ffff' }
+  ];
+
+  characters.forEach(({ char, color }) => {
+    const x = Math.round(char.x);
+    const y = Math.round(char.y - 20);
+
+    ctx.fillStyle = color;
+    ctx.font = 'bold 12px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.strokeStyle = '#000';
+    ctx.lineWidth = 3;
+    ctx.strokeText(`${char.col},${char.row}`, x, y);
+    ctx.fillText(`${char.col},${char.row}`, x, y);
+  });
 }

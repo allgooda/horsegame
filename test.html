@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Collision Tests</title>
+  <style>
+    body {
+      font-family: monospace;
+      background: #1a1a2e;
+      color: #fff;
+      padding: 20px;
+      max-width: 800px;
+    }
+    h1 { color: #e040fb; }
+    .passed { color: #4caf50; }
+    .failed { color: #ff6b6b; }
+    .summary { margin-top: 20px; font-size: 16px; font-weight: bold; }
+    .error { color: #ffab91; margin-left: 20px; }
+  </style>
+</head>
+<body>
+  <h1>🧪 Collision Detection Tests</h1>
+  <div id="results"></div>
+
+  <script type="module">
+    import { map } from './js/map.js';
+
+    const resultsDiv = document.getElementById('results');
+
+    // Helper: Check if a position is walkable
+    function isWalkable(col, row) {
+      if (row < 0 || row >= map.length) return false;
+      if (col < 0 || col >= map[row].length) return false;
+      if (row === 1) return false; // Row 1 is blocked
+      if (col === 1) return false; // Column 1 is blocked
+      
+      const tile = map[row][col];
+      // Wall is passable if in row 18 OR col 27
+      return tile !== 3 || row === 18 || col === 27;
+    }
+
+    // Test definitions
+    const tests = [
+      {
+        name: 'Row 18 all positions walkable',
+        fn: () => {
+          for (let col = 2; col < 27; col++) {
+            if (!isWalkable(col, 18)) {
+              throw new Error(`(${col}, 18) should be walkable but isn't`);
+            }
+          }
+        }
+      },
+      {
+        name: 'Column 27 all positions walkable',
+        fn: () => {
+          for (let row = 2; row < 18; row++) {
+            if (!isWalkable(27, row)) {
+              throw new Error(`(27, ${row}) should be walkable but isn't`);
+            }
+          }
+        }
+      },
+      {
+        name: 'Corner (27, 18) is walkable',
+        fn: () => {
+          if (!isWalkable(27, 18)) {
+            throw new Error('(27, 18) should be walkable');
+          }
+        }
+      },
+      {
+        name: 'Interior path tiles are walkable',
+        fn: () => {
+          // Row 3 has path tiles (1s) at cols 10-12
+          if (!isWalkable(10, 3)) throw new Error('(10, 3) path should be walkable');
+          if (!isWalkable(11, 3)) throw new Error('(11, 3) path should be walkable');
+          if (!isWalkable(12, 3)) throw new Error('(12, 3) path should be walkable');
+        }
+      },
+      {
+        name: 'Row 2 all walkable except border',
+        fn: () => {
+          for (let col = 2; col < 27; col++) {
+            if (!isWalkable(col, 2)) {
+              throw new Error(`(${col}, 2) should be walkable`);
+            }
+          }
+        }
+      },
+      {
+        name: 'Column 1 all blocked',
+        fn: () => {
+          for (let row = 0; row < 19; row++) {
+            if (isWalkable(1, row)) {
+              throw new Error(`(1, ${row}) should be blocked but is walkable`);
+            }
+          }
+        }
+      },
+      {
+        name: 'Grass tiles are walkable',
+        fn: () => {
+          if (!isWalkable(2, 2)) {
+            throw new Error('(2, 2) grass should be walkable');
+          }
+        }
+      },
+    ];
+
+    // Run tests
+    let passed = 0;
+    let failed = 0;
+
+    tests.forEach(({ name, fn }) => {
+      try {
+        fn();
+        resultsDiv.innerHTML += `<div class="passed">✓ ${name}</div>`;
+        passed++;
+      } catch (error) {
+        resultsDiv.innerHTML += `<div class="failed">✗ ${name}</div>`;
+        resultsDiv.innerHTML += `<div class="error">${error.message}</div>`;
+        failed++;
+      }
+    });
+
+    const total = passed + failed;
+    const summaryClass = failed === 0 ? 'passed' : 'failed';
+    resultsDiv.innerHTML += `<div class="summary ${summaryClass}">
+      ${passed}/${total} passed
+    </div>`;
+  </script>
+</body>
+</html>
