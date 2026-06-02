@@ -78,7 +78,10 @@ function update() {
         const inBounds   = newRow >= 0 && newRow < map.length &&
                            newCol >= 0 && newCol < map[newRow].length;
         const notWall    = (map[newRow]?.[newCol] !== 3 || newRow === 18 || newCol === 27) && newRow !== 1 && newCol !== 1;
-        const notNpcTile = !npcs.some(npc => npc.col === newCol && npc.row === newRow);
+        const notNpcTile = !npcs.some(npc =>
+          (newCol === npc.col || newCol === npc.col - 1) &&
+          (newRow === npc.row || newRow === npc.row - 1)
+        );
 
         if (inBounds && notWall && notNpcTile) {
           // Set facing direction from the delta before committing the move
