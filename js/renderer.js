@@ -44,7 +44,7 @@ export function drawScene(ctx, player, villager, horse) {
       if (map[row][col] === 3) {
         const screenPos = toScreen(col, row);
         renderQueue.push({
-          depthY: screenPos.y + TILE_H, // bottom edge of the wall tile
+          depthY: screenPos.y + TILE_H + 1, // +1 ensures walls always sort after an equal-depth player
           render: () => drawTile(ctx, col, row),
         });
       }
